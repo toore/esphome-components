@@ -44,6 +44,14 @@ Shrink a sleeve over the upper solder pads and cable joint of the **HL-69** prob
 3. Temporarily switch the analog sensor to `device_class: voltage` and `unit_of_measurement: "V"` with `filters:` commented out, record dry-air and water voltages, and update `calibrate_linear` (example values: `2.88 -> 0.0` and `1.63 -> 100.0`).
 4. To tune the blue potentiometer on the HL-01, temporarily move `VCC` from `GPIO4` to `3V3`, place the probe in soil at your target dryness, turn until the `OUT` LED flips, then move `VCC` back to `GPIO4`.
 
+## Home Assistant Automation
+
+The [winter watering example](automations/winter-watering.yaml) sends a notification when moisture drops below 12% and stays there for two hours. It is intended for an olive tree in cool winter dormancy (about 10 °C) and limits reminders to at most one every three days; it does not water the plant.
+
+To use it, create an automation in Home Assistant and paste the example into its YAML editor. Replace both occurrences of `sensor.olive_moisture` with your moisture sensor entity ID and `notify.mobile_app_your_phone` with your notification action. Adjust the threshold, duration, reminder interval, and message for your plant and calibrated sensor.
+
+The automation triggers when moisture crosses below the threshold and remains there for two hours. If the three-day limit blocks that trigger, it will not retry until moisture rises to or above the threshold and drops below it again.
+
 ## Measurement Notes
 
 Resistive DC probes polarize nearby ions when pulsed repeatedly. Triggering `Measure` several times in a row temporarily pushes the percentage upward; rely on the 15-minute scheduled readings for steady trends.
