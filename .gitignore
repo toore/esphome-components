@@ -1,0 +1,46 @@
+# ESPHome secrets & local credentials
+secrets.yaml
+**/secrets.yaml
+*.env
+.env.*
+
+# ESPHome build & cache directories
+.esphome/
+**/.esphome/
+build/
+**/build/
+managed_components/
+**/managed_components/
+dependencies.lock
+
+# PlatformIO & ESP-IDF generated files
+.pio/
+.pioenvs/
+.piolibdeps/
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+
+# Compiled binaries & firmware images
+*.bin
+*.elf
+*.map
+*.hex
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
