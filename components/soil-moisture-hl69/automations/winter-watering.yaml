@@ -1,0 +1,27 @@
+# Example Home Assistant automation for cool winter dormancy (~10 °C).
+# Replace the entity_id and notify action with your own values from Home Assistant.
+
+alias: Winter Watering – Olive Tree
+description: >-
+  Sends a winter watering reminder when soil moisture stays below 12% for 2
+  hours, at most once every 3 days.
+triggers:
+  - entity_id:
+      - sensor.olive_moisture
+    below: 12
+    for:
+      hours: 2
+    trigger: numeric_state
+conditions:
+  - condition: template
+    value_template: |
+      {{ this.attributes.last_triggered is none or
+         (now() - this.attributes.last_triggered).total_seconds() > 259200 }}
+actions:
+  - data:
+      title: Olive tree is very dry (winter dormancy)
+      message: >
+        Soil moisture is {{ states('sensor.olive_moisture') }}%. Give a small
+        splash of water if dry deeper down, and check the canary palm too.
+    action: notify.mobile_app_your_phone
+mode: single
